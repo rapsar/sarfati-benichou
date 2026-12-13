@@ -2,7 +2,7 @@
 
 Arbre d’ascendance en français, fiches biographiques et actes d’état civil. Le site est entièrement statique. Il s’ouvre depuis `docs/index.html` et se publie sur GitHub Pages depuis `main` et `/docs`.
 
-[Consulter l’arbre familial](https://rapsar.github.io/sarfati-benichou/)
+[Consulter l’arbre familial](https://sarfati-benichou.fr/)
 
 Pour régénérer les pages avec Python, utiliser le dossier de recherche privé et, lorsqu’ils sont disponibles, les catalogues municipaux des ANOM.
 
