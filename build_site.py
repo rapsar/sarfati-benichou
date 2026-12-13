@@ -107,7 +107,7 @@ def render_transcription(text):
     body_start = 0
     for block in blocks:
         label, separator, detail = block.partition(':')
-        if separator and normalized(label) in {'statut', 'convention', 'conventions', 'perimetre'}:
+        if separator and normalized(label) in {'statut', 'convention', 'conventions', 'perimetre', 'signatures'}:
             notes.append((label.strip(), detail.strip()))
         elif body_start == 0 and block.startswith(('Lecture humaine provisoire', 'Lecture visuelle indépendante provisoire')):
             status, period, convention = block.partition('. ')
