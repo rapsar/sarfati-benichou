@@ -137,7 +137,6 @@ ADDITIONAL_SOURCES = {
 # Adresses transcrites ou relues dans l'index historique de la branche Benichou.
 BENICHOU_ADDRESSES = (
     ((17,), '1838-08-30', '28, rue René Caillé (?), Alger', 'Domicile, lecture à confirmer', 'S0031'),
-    ((39,), '1842-09-21', '19, rue du Vinaigre, Alger', 'Domicile et lieu du décès', 'S0003'),
     ((18,), '1845-06-25', 'Rue de [nom à déchiffrer], n° 35 (?), Alger', 'Domicile et lieu du décès', 'S0032'),
     ((8, 17), '1851-05-20', '1, rue Médée, Alger', 'Domicile selon le mariage de 1851, rapprochement probable', 'S0005'),
     ((9, 19), '1851-05-20', 'Rue Médée, Alger', 'Domicile selon le mariage de 1851, rapprochement probable', 'S0005'),
