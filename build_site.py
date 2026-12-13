@@ -470,11 +470,10 @@ class FamilySite:
             }
             shared = len(positions) != len(set(positions.values()))
             tree = self.shared_ancestry(branch, positions) if shared else f'<ul class="tree">{self.ancestry(branch, 1)}</ul>'
-            hint_class = 'hint-shared' if shared else 'hint-desktop'
             sections.append(f'''<section id="{branch}" class="branch">
   <h2>Branche {name}</h2>
-  <p class="tree-scroll-hint {hint_class}">Faites défiler l’arbre horizontalement pour voir les autres générations.</p>
-  <div class="tree-scroll{' tree-scroll-shared' if shared else ''}" role="region" aria-label="Arbre de la branche {name}" tabindex="0">
+  <p class="tree-scroll-hint{' hint-shared' if shared else ''}">Faites défiler l’arbre horizontalement pour voir les autres générations.</p>
+  <div class="tree-scroll" role="region" aria-label="Arbre de la branche {name}" tabindex="0">
     {tree}
   </div>
 </section>''')
