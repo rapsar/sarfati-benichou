@@ -83,8 +83,9 @@ def record_url(key):
     return 'actes/' + '-'.join(part.lower() for part in key) + '.html'
 
 
-def link(url, label):
-    return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+def link(url, label, *, classes=''):
+    class_attr = f' class="{escape(classes, quote=True)}"' if classes else ''
+    return f'<a{class_attr} href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
 def element(label, content):
@@ -122,7 +123,7 @@ def render_transcription(text):
 
 
 def page(title, content, prefix=''):
-    back = link(prefix + 'index.html', 'Retour à l’arbre') if prefix else ''
+    back = link(prefix + 'index.html', 'Retour à l’arbre', classes='button button-back') if prefix else ''
     navigation = f'  <nav class="wrap back" aria-label="Navigation">{back}</nav>\n' if back else ''
     return f'''<!doctype html>
 <html lang="fr">
@@ -454,7 +455,10 @@ class FamilySite:
 
     def home(self):
         couple = ''.join(self.card((branch, PEDIGREES[branch][1])) for branch in PEDIGREES)
-        nav = ''.join(link('#' + branch, f'Branche {name}') for branch, name in BRANCH_NAMES.items())
+        nav = ''.join(
+            link('#' + branch, f'Branche {name}', classes='button button-branch')
+            for branch, name in BRANCH_NAMES.items()
+        )
         sections = []
         for branch, name in BRANCH_NAMES.items():
             positions = {
@@ -463,22 +467,26 @@ class FamilySite:
             }
             shared = len(positions) != len(set(positions.values()))
             tree = self.shared_ancestry(branch, positions) if shared else f'<ul class="tree">{self.ancestry(branch, 1)}</ul>'
-            hint = '  <p class="tree-scroll-hint">Faites défiler l’arbre horizontalement pour voir les autres générations.</p>\n' if shared else ''
+            hint_class = 'hint-shared' if shared else 'hint-desktop'
             sections.append(f'''<section id="{branch}" class="branch">
   <h2>Branche {name}</h2>
-{hint}  <div class="tree-scroll{' tree-scroll-shared' if shared else ''}" role="region" aria-label="Arbre de la branche {name}" tabindex="0">
+  <p class="tree-scroll-hint {hint_class}">Faites défiler l’arbre horizontalement pour voir les autres générations.</p>
+  <div class="tree-scroll{' tree-scroll-shared' if shared else ''}" role="region" aria-label="Arbre de la branche {name}" tabindex="0">
     {tree}
   </div>
 </section>''')
         return page('Arbre familial', f'''<header class="masthead">
-  <div class="wrap">
-    <h1>Famille Sarfati–Benichou</h1>
+  <div class="wrap masthead-layout">
+    <div class="masthead-intro">
+      <p class="eyebrow">Arbre familial</p>
+      <h1>Famille <span>Sarfati–Benichou</span></h1>
+      <p class="descendants">5 enfants <span class="divider" aria-hidden="true">·</span> 10 petits-enfants <span class="divider divider-wide" aria-hidden="true">·</span> <span class="great-grandchildren">plusieurs arrière-petits-enfants</span></p>
+      <nav class="branches" aria-label="Branches de l’arbre">{nav}</nav>
+    </div>
     <div class="couple">{couple}</div>
-    <p class="descendants">5 enfants <span aria-hidden="true">·</span> 10 petits-enfants <span aria-hidden="true">·</span> plusieurs arrière-petits-enfants</p>
   </div>
 </header>
 <main class="wrap home">
-  <nav class="branches" aria-label="Branches de l’arbre">{nav}</nav>
   <p class="legend">° Naissance · † Décès. Le contour en pointillés signale un lien ou une identité à confirmer.</p>
   {''.join(sections)}
 </main>''')
@@ -606,14 +614,16 @@ class FamilySite:
             address = '../' + asset
             scans.append(f'''<figure>
   <a href="{address}" aria-label="Agrandir la vue {index}"><img src="{address}" loading="lazy" alt="Vue {index} de l’acte numérisé"></a>
-  <figcaption><a href="{address}" download="{escape(name, quote=True)}">Télécharger la vue {index}</a></figcaption>
+  <figcaption><a class="button" href="{address}" download="{escape(name, quote=True)}">Télécharger la vue {index}</a></figcaption>
 </figure>''')
 
         transcription = render_transcription((directory / 'transcription.md').read_text(encoding='utf-8'))
         archive_links = list_items([link(url, label) for url, label in self.archive_links(key).items()])
+        images_link = link('#images', 'Voir les images', classes='button')
+        transcription_link = link('#transcription', 'Lire la transcription', classes='button')
         return page(title, f'''<main class="wrap reading record">
   <h1>{escape(title)}</h1>
-  <nav class="record-nav" aria-label="Sur cette page">{link('#images', 'Voir les images')}{link('#transcription', 'Lire la transcription')}</nav>
+  <nav class="record-nav" aria-label="Sur cette page">{images_link}{transcription_link}</nav>
   {element('Consulter les archives en ligne', archive_links)}
   <section class="section" id="images"><h2>Images de l’acte</h2>{''.join(scans)}</section>
   <section class="section transcription" id="transcription"><h2>Transcription</h2>{transcription}</section>
