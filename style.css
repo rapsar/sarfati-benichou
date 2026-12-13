@@ -49,9 +49,9 @@ li + li { margin-top: 0.35rem; }
 
 .masthead-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 0.9fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.88fr) minmax(16rem, 0.88fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5.25rem);
+  gap: clamp(1.5rem, 3vw, 3rem);
   padding-block: clamp(2.75rem, 4.2vw, 4.15rem);
 }
 
@@ -79,6 +79,19 @@ li + li { margin-top: 0.35rem; }
 .masthead h1 span { display: block; color: #f1dcb4; }
 .descendants { margin: 1.25rem 0 1.7rem; color: #e2e7dc; }
 .descendants .divider { margin-inline: 0.18rem; color: var(--gold); }
+
+.family-photo {
+  width: min(100%, 25rem);
+  justify-self: center;
+  margin: 0;
+  padding: 0.45rem;
+  border: 1px solid #e5c59065;
+  border-radius: var(--radius);
+  background: #10261d66;
+}
+
+.family-photo img { display: block; width: 100%; height: auto; border-radius: 0.45rem; }
+.family-photo figcaption { padding: 0.48rem 0.3rem 0.15rem; color: #f1dcb4; font-size: 0.91rem; text-align: center; }
 
 .branches, .record-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
@@ -318,6 +331,11 @@ figcaption { margin-top: 0.65rem; }
   .hint-shared { display: block; }
 }
 
+@media (max-width: 68rem) {
+  .masthead-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .couple { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 50rem) {
   .wrap, .back, .reading { width: min(100% - 2rem, 54rem); }
   .masthead-layout { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; padding-block: 2rem; }
@@ -359,6 +377,8 @@ figcaption { margin-top: 0.65rem; }
   .wrap { width: 100%; }
   .masthead, .couple { color: var(--ink); background: none; }
   .masthead-layout { gap: 1rem; padding: 0; }
+  .family-photo { background: none; border-color: var(--line); break-inside: avoid; }
+  .family-photo figcaption { color: var(--ink); }
   .masthead h1 span, .eyebrow, .descendants, .descendants .divider { color: var(--ink); }
   .button, .branches, .back, .record-nav, .tree-scroll-hint { display: none; }
   .tree-scroll { overflow: visible; border: none; background: none; }

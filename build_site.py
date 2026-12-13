@@ -23,6 +23,7 @@ from pedigrees import (
 
 
 PROJECT = Path(__file__).resolve().parent
+SALOMON_PHOTO = Path('images/salomon-sarfati.png')
 MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 BRANCH_NAMES = {'sarfati': 'Sarfati', 'benichou': 'Benichou'}
 EVENTS = {'naissance': 'Naissance', 'mariage': 'Mariage', 'deces': 'Décès', 'sans-vie': 'Enfant déclaré sans vie'}
@@ -483,6 +484,10 @@ class FamilySite:
       <p class="descendants">5 enfants <span class="divider" aria-hidden="true">·</span> 10 petits-enfants <span class="divider divider-wide" aria-hidden="true">·</span> <span class="great-grandchildren">plusieurs arrière-petits-enfants</span></p>
       <nav class="branches" aria-label="Branches de l’arbre">{nav}</nav>
     </div>
+    <figure class="family-photo">
+      <img src="{SALOMON_PHOTO.as_posix()}" width="922" height="644" alt="Photographie en noir et blanc d’une cérémonie.">
+      <figcaption>Le rabbin Salomon Sarfati (gauche)<br>synagogue de Blida, 1952</figcaption>
+    </figure>
     <div class="couple">{couple}</div>
   </div>
 </header>
@@ -632,6 +637,8 @@ class FamilySite:
     def build(self, output):
         for folder in ('personnes', 'actes', 'scans'):
             (output / folder).mkdir(parents=True)
+        (output / SALOMON_PHOTO.parent).mkdir()
+        shutil.copyfile(PROJECT / SALOMON_PHOTO, output / SALOMON_PHOTO)
         (output / '.nojekyll').touch()
         shutil.copyfile(PROJECT / 'style.css', output / 'style.css')
         (output / 'index.html').write_text(self.home(), encoding='utf-8')

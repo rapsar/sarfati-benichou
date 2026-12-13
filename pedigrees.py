@@ -73,7 +73,6 @@ ADDITIONAL_NAME_READINGS = {
     ('sarfati', 'P0139'): (('Messaoud Serfati', 'S0124', 'Rapprochement probable'),),
     ('sarfati', 'P0157'): (('Chelomo Corchia', 'S0122', ''),),
     ('sarfati', 'P0158'): (('Semha Bent Kemmoun', 'S0122', ''),),
-    ('benichou', 'P0015'): (('Sixat Rachelle', 'S0012', 'Lecture à vérifier'),),
     ('benichou', 'P0021'): (
         ('Dmima Sebaoun', 'S0026', 'Lecture à vérifier'),
         ('Dennia bent Sanoum', 'S0040', 'Lecture à vérifier'),
@@ -90,7 +89,10 @@ PROBABLE_NAME_SOURCES = {
     ('sarfati', 'P0226'): ('S0205',),
 }
 
-UNCERTAIN_NAME_READINGS = {('benichou', 'S0040', 'Dennia bent Sanoun')}
+UNCERTAIN_NAME_READINGS = {
+    ('benichou', 'S0015', 'Azah Messaouda'),
+    ('benichou', 'S0040', 'Dennia bent Sanoun'),
+}
 
 # Repères retenus à partir des transcriptions lorsqu'ils ne figurent pas dans
 # les champs normalisés. Le libellé garde le degré de précision du document.
@@ -179,6 +181,7 @@ PROFILE_NOTES = {
     ('benichou', 'P0002'): 'L’acte de naissance donne le 6 avril 1882, et l’extrait cité au mariage le 5 avril. Le décès figure en marge de l’acte de naissance.',
     ('benichou', 'P0010'): 'Le mariage indique une naissance le 2 novembre 1853 et le décès le 5 novembre 1853. Le registre de naissance reste à consulter.',
     ('benichou', 'P0013'): 'L’année citée au mariage et les âges rapportés dans les actes ultérieurs divergent. La naissance reste approximative.',
+    ('benichou', 'P0017'): 'Dans l’acte de décès de son fils Moïse, le nom de famille se lit « Azah ». La dernière lettre pourrait aussi être un k.',
     ('benichou', 'P0137'): 'L’identification de Meriam Sebeon à Marie bent Salomon ben Ameur, nommée dans le mariage de 1851, reste probable.',
     ('benichou', 'P0147'): 'Le rapprochement avec Jacob Tubiana, père de Yamina, est probable. Son père porte également le nom de Jacob Toubiana.',
     ('benichou', 'P0105'): 'Ce Jacob Toubiana est nommé comme père de Camire. Il appartient à une branche distincte de celle de l’autre Jacob Toubiana indiqué dans l’arbre.',
