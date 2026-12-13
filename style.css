@@ -166,7 +166,7 @@ li + li { margin-top: 0.35rem; }
 .branch { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
 .branch:first-of-type { margin-top: 0; }
 
-.branch h2 {
+.branch h2, .archive-views h2 {
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -174,7 +174,30 @@ li + li { margin-top: 0.35rem; }
   font-size: clamp(1.7rem, 3.4vw, 2.35rem);
 }
 
-.branch h2::after { content: ''; flex: 1; border-top: 1px solid #c8cfc2; }
+.branch h2::after, .archive-views h2::after { content: ''; flex: 1; border-top: 1px solid #c8cfc2; }
+
+.archive-views { margin-top: clamp(2.5rem, 5vw, 4.5rem); scroll-margin-top: 1.25rem; }
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.15rem;
+}
+
+.archive-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 2px 3px #15332208;
+  break-inside: avoid;
+}
+
+.archive-card > a { display: block; border-radius: var(--radius) var(--radius) 0 0; }
+.archive-card img { width: 100%; border: 0; border-radius: inherit; }
+.archive-card figcaption { display: grid; gap: 0.2rem; margin: 0; padding: 0.9rem 1.05rem 1rem; font-size: 0.9rem; }
+.archive-card figcaption strong { color: var(--green-deep); font-size: 1.3rem; font-weight: 400; line-height: 1.25; }
+.archive-card figcaption a { justify-self: start; }
 
 .tree-scroll {
   overflow-x: auto;

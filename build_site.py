@@ -24,6 +24,8 @@ from pedigrees import (
 
 PROJECT = Path(__file__).resolve().parent
 SALOMON_PHOTO = Path('images/salomon-sarfati.png')
+BLIDA_MARKET_PHOTO = Path('images/blida-marche.jpg')
+BLIDA_SQUARE_PHOTO = Path('images/blida-place-darmes.jpg')
 MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 BRANCH_NAMES = {'sarfati': 'Sarfati', 'benichou': 'Benichou'}
 EVENTS = {'naissance': 'Naissance', 'mariage': 'Mariage', 'deces': 'Décès', 'sans-vie': 'Enfant déclaré sans vie'}
@@ -494,6 +496,31 @@ class FamilySite:
 <main class="wrap home">
   <p class="legend">° Naissance · † Décès. Le contour en pointillés signale un lien ou une identité à confirmer.</p>
   {''.join(sections)}
+  <section id="blida" class="archive-views" aria-labelledby="blida-heading">
+    <h2 id="blida-heading">Blida autrefois</h2>
+    <div class="archive-grid">
+      <figure class="archive-card">
+        <a href="{BLIDA_MARKET_PHOTO.as_posix()}" aria-label="Agrandir la vue du marché de Blida">
+          <img src="{BLIDA_MARKET_PHOTO.as_posix()}" width="1024" height="757" loading="lazy" alt="Passants et animaux sous les arbres du marché de Blida.">
+        </a>
+        <figcaption>
+          <strong>Le marché de Blida</strong>
+          <span>Vers 1890–1900 · Photochrome de Photoglob Zürich</span>
+          <a href="https://www.loc.gov/pictures/resource/ppmsc.05567/">Library of Congress · LC-DIG-ppmsc-05567</a>
+        </figcaption>
+      </figure>
+      <figure class="archive-card">
+        <a href="{BLIDA_SQUARE_PHOTO.as_posix()}" aria-label="Agrandir la vue de la place d’Armes">
+          <img src="{BLIDA_SQUARE_PHOTO.as_posix()}" width="1320" height="980" loading="lazy" alt="Photographie d’album montrant un palmier au milieu d’un bassin, sur la place d’Armes.">
+        </a>
+        <figcaption>
+          <strong>La place d’Armes</strong>
+          <span>Vers 1880–1900 · Photographie attribuée à Étienne Neurdein</span>
+          <a href="https://id.rijksmuseum.nl/200344329">Rijksmuseum · RP-F-F01088-U</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 </main>''')
 
     def relative_link(self, key, status):
@@ -638,7 +665,8 @@ class FamilySite:
         for folder in ('personnes', 'actes', 'scans'):
             (output / folder).mkdir(parents=True)
         (output / SALOMON_PHOTO.parent).mkdir()
-        shutil.copyfile(PROJECT / SALOMON_PHOTO, output / SALOMON_PHOTO)
+        for image in (SALOMON_PHOTO, BLIDA_MARKET_PHOTO, BLIDA_SQUARE_PHOTO):
+            shutil.copyfile(PROJECT / image, output / image)
         (output / '.nojekyll').touch()
         shutil.copyfile(PROJECT / 'style.css', output / 'style.css')
         (output / 'index.html').write_text(self.home(), encoding='utf-8')
