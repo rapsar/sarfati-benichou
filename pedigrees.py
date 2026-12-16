@@ -5,7 +5,7 @@ PEDIGREES = {
         1: 'P0136', 2: 'P0180', 3: 'P0181', 4: 'P0137', 5: 'P0138',
         6: 'P0157', 7: 'P0158', 8: 'P0139', 9: 'P0140', 10: 'P0141',
         11: 'P0142', 12: 'P0141', 13: 'P0142', 14: 'P0159', 15: 'P0160',
-        30: 'P0165',
+        30: 'P0165', 31: 'P0166',
     },
     'benichou': {
         1: 'P0001', 2: 'P0003', 3: 'P0002', 4: 'P0010', 5: 'P0011',
@@ -174,7 +174,7 @@ PROFILE_NOTES = {
     ('sarfati', 'P0142'): 'Sultana bent Chourakie est nommée comme mère de Nounna en 1856 et sous la graphie Soultana Chouraque comme mère de Chelomo en 1866. Elle est présente et consentante aux deux mariages. Les deux actes donnent Jacob Courchia pour époux. L’identification de la même mère pour Nounna et Chelomo est presque certaine.',
     ('sarfati', 'P0157'): 'Chelomo et Nounna sont frère et sœur. Le mariage de Chelomo en 1866 nomme ses parents Jacob Courchia et Soultana Chouraque, appelée Sultana bent Chourakie dans le mariage de Nounna en 1856.',
     ('sarfati', 'P0158'): 'Le décès a eu lieu le 4 mars 1899. Le mariage de sa fille en 1909 indique 1889, corrigé grâce à l’acte de décès retrouvé.',
-    ('sarfati', 'P0160'): 'Le rapprochement entre la femme nommée au mariage de Simha et la défunte de 1867 reste probable. Le nom de sa mère, lu Messaouda [Iknin ?], est à vérifier.',
+    ('sarfati', 'P0160'): 'Le rapprochement entre la femme nommée au mariage de Simha et la défunte de 1867 reste probable. L’acte de décès nomme ses parents, Jacob Roubas et Messaouda Aknin.',
     ('sarfati', 'P0180'): 'Samuel et son épouse Sultana Corchia étaient cousins germains. Nounna Courchia, la mère de Samuel, était la sœur de Chelomo Courchia, le père de Sultana.',
     ('sarfati', 'P0181'): 'Sultana et son époux Samuel Sarfati étaient cousins germains. Chelomo Courchia, le père de Sultana, était le frère de Nounna Courchia, la mère de Samuel.',
     ('benichou', 'P0002'): 'L’acte de naissance donne le 6 avril 1882, et l’extrait cité au mariage le 5 avril. Le décès figure en marge de l’acte de naissance.',
