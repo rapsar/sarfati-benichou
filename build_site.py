@@ -637,7 +637,14 @@ class FamilySite:
         chapters += element('Adresses et lieux relevés', self.address_list(key))
         chapters += siblings_section
         if note := PROFILE_NOTES.get(key):
-            chapters += element('Note de lecture', f'<p>{escape(note)}</p>')
+            parts = []
+            start = 0
+            for match in re.finditer(r'\[([^\]\n]+)\]\((S\d{4})\)', note):
+                parts.append(escape(note[start:match.start()]))
+                parts.append(self.source_link((key[0], match[2]), match[1]))
+                start = match.end()
+            parts.append(escape(note[start:]))
+            chapters += element('Note de lecture', '<p>' + ''.join(parts) + '</p>')
         if indexed := INDEXED_DEATHS.get(key):
             reference = f"{indexed['district']} · {indexed['date'][:4]} · acte n° {indexed['act']}"
             index_link = link(indexed['url'], 'Relevé Insee sur Acte-Décès')

@@ -70,7 +70,7 @@ ADDITIONAL_NAME_READINGS = {
         ('Nouna Korchia', 'S0121', ''),
         ('Nouna Korchia', 'S0122', ''),
     ),
-    ('sarfati', 'P0139'): (('Messaoud Serfati', 'S0124', 'Rapprochement probable'),),
+    ('sarfati', 'P0139'): (('Messaoud Serfati', 'S0124', ''),),
     ('sarfati', 'P0157'): (('Chelomo Corchia', 'S0122', ''),),
     ('sarfati', 'P0158'): (('Semha Bent Kemmoun', 'S0122', ''),),
     ('benichou', 'P0021'): (
@@ -81,8 +81,6 @@ ADDITIONAL_NAME_READINGS = {
 
 # Le nom peut être lisible alors que le rattachement de l’acte reste probable.
 PROBABLE_NAME_SOURCES = {
-    ('sarfati', 'P0137'): ('S0124',),
-    ('sarfati', 'P0138'): ('S0124',),
     ('sarfati', 'P0159'): ('S0034',),
     ('sarfati', 'P0160'): ('S0034',),
     ('sarfati', 'P0167'): ('S0247',),
@@ -98,7 +96,7 @@ UNCERTAIN_NAME_READINGS = {
 # Repères retenus à partir des transcriptions lorsqu'ils ne figurent pas dans
 # les champs normalisés. Le libellé garde le degré de précision du document.
 DATE_LABELS = {
-    ('sarfati', 'P0138', 'death'): 'entre 1891 et 1909',
+    ('sarfati', 'P0138', 'death'): 'entre décembre 1896 et septembre 1909',
     ('sarfati', 'P0139', 'death'): 'avant le 25 mars 1856',
     ('benichou', 'P0010', 'birth'): '1853 (jour à vérifier)',
     ('benichou', 'P0012', 'birth'): '1826 (rapporté)',
@@ -122,7 +120,8 @@ INDEXED_DEATHS = {
 
 ADDITIONAL_SOURCES = {
     ('sarfati', 'P0136'): ('S0031', 'S0033'),
-    ('sarfati', 'P0138'): ('S0033',),
+    ('sarfati', 'P0137'): ('S0248',),
+    ('sarfati', 'P0138'): ('S0033', 'S0248'),
     ('sarfati', 'P0157'): ('S0031',),
     ('sarfati', 'P0167'): ('S0032', 'S0034'),
     ('benichou', 'P0012'): ('S0005',),
@@ -169,8 +168,8 @@ BIOGRAPHIES = {
 PROFILE_NOTES = {
     ('sarfati', 'P0136'): 'Le mariage est attesté par la mention marginale du 22 mai 1936. L’acte de mariage est encore recherché. Un souvenir transmis dans la famille indique que les parents de Salomon étaient cousins. La filiation retenue dans l’arbre précise ce lien. Samuel, fils de Nounna Courchia, et Sultana, fille de Chelomo Courchia, étaient cousins germains.',
     ('benichou', 'P0001'): 'L’acte de mariage du couple est encore recherché. La mention marginale figure dans l’acte de naissance de Salomon.',
-    ('sarfati', 'P0137'): 'Le mariage de 1856 nomme Simha Dahan comme mère de Joseph. L’acte de décès de 1891, dont le rattachement reste probable, nomme Emma Benichou.',
-    ('sarfati', 'P0138'): 'Nounna et Chelomo sont frère et sœur. Leurs actes de mariage, en 1856 et 1866, nomment Jacob Courchia comme père. Leur mère est nommée Sultana bent Chouraki en 1856 et Soultana Chouraque en 1866.',
+    ('sarfati', 'P0137'): 'L’[acte de mariage n° 255](S0248), dressé à Sidi-Bel-Abbès le 16 décembre 1896, concerne son fils Messaoud Sarfati, né le 31 mai 1864, et Semha Kalfon. Il confirme le décès de Joseph le 5 mars 1891 et nomme Nouna Courcia comme mère du marié. L’âge de 72 ans au décès diverge de l’année 1824 citée au mariage. La filiation maternelle de Joseph reste incertaine. Son mariage de 1856 nomme Simha Dahan, présente et consentante. Son décès de 1891 nomme Emma Benichou. On ignore si les deux noms désignent la même personne.',
+    ('sarfati', 'P0138'): 'Nounna et Chelomo sont frère et sœur. Leurs actes de mariage, en 1856 et 1866, nomment Jacob Courchia comme père. Leur mère est nommée Sultana bent Chouraki en 1856 et Soultana Chouraque en 1866. Le mariage de Nounna donne 1833 comme année de naissance. L’acte de décès de Joseph lui attribue 55 ans en 1891. Elle est présente au [mariage de son fils Messaoud](S0248) en décembre 1896.',
     ('sarfati', 'P0141'): 'Jacob Courchia et Sultana bent Chouraki sont retenus comme parents de Nounna et de Chelomo. Le mariage de 1866 cite le décès de Jacob à Oran le 15 septembre 1852, ce qui concorde avec le mariage de 1856, où il est déjà décédé. Le nom du père, les graphies proches du nom de la mère et la naissance des deux enfants à Oran rendent l’identification du couple presque certaine.',
     ('sarfati', 'P0142'): 'Sultana bent Chouraki est nommée comme mère de Nounna en 1856 et sous la graphie Soultana Chouraque comme mère de Chelomo en 1866. Elle est présente et consentante aux deux mariages. Les deux actes donnent Jacob Courchia pour époux. L’identification de la même mère pour Nounna et Chelomo est presque certaine.',
     ('sarfati', 'P0157'): 'Chelomo et Nounna sont frère et sœur. Le mariage de Chelomo en 1866 nomme ses parents Jacob Courchia et Soultana Chouraque, appelée Sultana bent Chouraki dans le mariage de Nounna en 1856.',
