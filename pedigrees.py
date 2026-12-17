@@ -85,6 +85,7 @@ PROBABLE_NAME_SOURCES = {
     ('sarfati', 'P0138'): ('S0124',),
     ('sarfati', 'P0159'): ('S0034',),
     ('sarfati', 'P0160'): ('S0034',),
+    ('sarfati', 'P0167'): ('S0247',),
     ('sarfati', 'P0191'): ('S0207',),
     ('sarfati', 'P0226'): ('S0205',),
 }
