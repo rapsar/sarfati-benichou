@@ -36,5 +36,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+      # Pages can miss the artifact immediately after a successful upload.
+      - name: Laisser le temps à GitHub de référencer l’archive
+        run: sleep 30
       - uses: actions/deploy-pages@v4
         id: deployment
