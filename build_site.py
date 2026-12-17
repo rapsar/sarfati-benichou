@@ -132,7 +132,16 @@ def render_transcription(text):
     paragraphs = ''.join(paragraph(block) for block in blocks[body_start:])
     if not notes:
         return paragraphs
-    details = ''.join(f'<dt>{escape(label)}</dt><dd>{escape(detail)}</dd>' for label, detail in notes)
+    def note_text(detail):
+        # Allow HTTPS citations while keeping the rest of the note plain text.
+        parts = []
+        start = 0
+        for match in re.finditer(r'\[([^\]\n]+)\]\((https://[^\s()]+)\)', detail):
+            parts.extend((escape(detail[start:match.start()]), link(match[2], match[1])))
+            start = match.end()
+        return ''.join(parts) + escape(detail[start:])
+
+    details = ''.join(f'<dt>{escape(label)}</dt><dd>{note_text(detail)}</dd>' for label, detail in notes)
     return paragraphs + f'<aside class="transcription-notes" aria-label="Notes de transcription"><dl>{details}</dl></aside>'
 
 
