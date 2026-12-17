@@ -102,7 +102,8 @@ def list_items(lines):
 def render_transcription(text):
     text = re.sub(r'^# [^\n]+\n+', '', text, count=1).strip()
     text = re.sub(r'`([^`\n]+)`', r'\1', text)
-    blocks = re.split(r'\n\s*\n', text) if text else []
+    text, _, footer = text.partition('\n## Notes de transcription\n')
+    blocks = re.split(r'\n\s*\n', text.strip()) if text.strip() else []
     notes = []
     body_start = 0
     for block in blocks:
@@ -118,7 +119,17 @@ def render_transcription(text):
             break
         body_start += 1
 
-    paragraphs = ''.join(f'<p>{escape(block)}</p>' for block in blocks[body_start:])
+    if footer.strip():
+        for block in re.split(r'\n\s*\n', footer.strip()):
+            label, separator, detail = block.partition(':')
+            notes.append((label.strip(), detail.strip()) if separator else ('Note', block))
+
+    def paragraph(block):
+        if re.search(r'[א-ת]', block) and not re.search(r'[a-zA-Z]', block):
+            return f'<p lang="he" dir="rtl">{escape(block)}</p>'
+        return f'<p>{escape(block)}</p>'
+
+    paragraphs = ''.join(paragraph(block) for block in blocks[body_start:])
     if not notes:
         return paragraphs
     details = ''.join(f'<dt>{escape(label)}</dt><dd>{escape(detail)}</dd>' for label, detail in notes)
