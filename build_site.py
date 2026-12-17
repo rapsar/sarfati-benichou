@@ -381,6 +381,10 @@ class FamilySite:
             known.setdefault(catalogue, 'Recherche par commune et année aux ANOM')
         elif not any('ANOM' in label for label in known.values()):
             known[ANOM_SEARCH] = 'Rechercher aux ANOM'
+        if related := record.get('corroborating_anom_url'):
+            address = urlparse(related)
+            if address.scheme == 'https' and (address.hostname or '').endswith('.culture.gouv.fr'):
+                known[related] = 'Acte de mariage cité dans les notes (ANOM)'
         return known
 
     def source_link(self, key, text):
