@@ -34,13 +34,14 @@ RELATION_NOTES = {
 EQUIVALENTS = {'benichou': {'P0021': ('P0005',), 'P0004': ('P0022',)}}
 
 PUBLIC_SIBLINGS = {
-    'sarfati': ('P0167', 'P0191', 'P0226', 'P0227', 'P0228', 'P0229', 'P0230', 'P0231', 'P0232', 'P0233', 'P0262'),
+    'sarfati': ('P0167', 'P0191', 'P0226', 'P0227', 'P0228', 'P0229', 'P0230', 'P0231', 'P0232', 'P0233', 'P0262', 'P0264'),
     'benichou': ('P0006', 'P0025', 'P0152', 'P0155', 'P0159'),
 }
 
 # Parents d’une personne figurant dans les fiches de fratrie.
 ADDITIONAL_PARENTS = {
     ('sarfati', 'P0262'): ('P0137', 'P0138'),
+    ('sarfati', 'P0264'): ('P0137', 'P0138'),
 }
 
 # Jacob et Léonie ont les mêmes parents dans les actes de naissance 155 et 67.
@@ -101,8 +102,8 @@ UNCERTAIN_NAME_READINGS = {
 # Repères retenus à partir des transcriptions lorsqu'ils ne figurent pas dans
 # les champs normalisés. Le libellé garde le degré de précision du document.
 DATE_LABELS = {
-    ('sarfati', 'P0138', 'death'): 'entre décembre 1896 et septembre 1909',
     ('sarfati', 'P0139', 'death'): 'avant le 25 mars 1856',
+    ('sarfati', 'P0264', 'birth'): '31 mai 1864 (date citée au mariage)',
     ('benichou', 'P0010', 'birth'): '1853 (jour à vérifier)',
     ('benichou', 'P0012', 'birth'): '1826 (rapporté)',
     ('benichou', 'P0013', 'birth'): 'vers 1827–1832',
@@ -167,6 +168,7 @@ BIOGRAPHIES = {
     ('sarfati', 'P0180'): 'Né à Sidi-Bel-Abbès, Samuel travaille comme cigarier à Oran. Après son premier mariage avec Sultana Sabbah, il épouse Sultana Corchia, la mère de Salomon, en 1909.',
     ('sarfati', 'P0181'): 'Sultana naît à Oran et y épouse Samuel Sarfati en 1909. Son acte de mariage nomme ses parents, Chelomo Courchia et Simha ben Kemmoun.',
     ('sarfati', 'P0262'): 'Jacob, frère de Samuel Sarfati, naît à Sidi-Bel-Abbès. Il est cigarier lorsqu’il épouse Zohra Ben Soussan en 1888.',
+    ('sarfati', 'P0264'): 'Messaoud est le frère de Samuel Sarfati et l’oncle de Salomon. Matelassier à Sidi-Bel-Abbès, il épouse Semha Kalfon en 1896.',
     ('benichou', 'P0003'): 'Né à Blida, Salomon est employé de commerce au moment de son mariage avec Léonie Blichaâ, en 1905. Leur fille Adrienne naît la même année.',
     ('benichou', 'P0002'): 'Léonie est couturière à Blida lors de son mariage avec Salomon Benichou et de la naissance d’Adrienne, en 1905.',
 }
@@ -175,7 +177,7 @@ PROFILE_NOTES = {
     ('sarfati', 'P0136'): 'Le mariage est attesté par la mention marginale du 22 mai 1936. L’acte de mariage est encore recherché. Un souvenir transmis dans la famille indique que les parents de Salomon étaient cousins. La filiation retenue dans l’arbre précise ce lien. Samuel, fils de Nounna Courchia, et Sultana, fille de Chelomo Courchia, étaient cousins germains.',
     ('benichou', 'P0001'): 'L’acte de mariage du couple est encore recherché. La mention marginale figure dans l’acte de naissance de Salomon.',
     ('sarfati', 'P0137'): 'L’[acte de mariage n° 255](S0248), dressé à Sidi-Bel-Abbès le 16 décembre 1896, concerne son fils Messaoud Sarfati, né le 31 mai 1864, et Semha Kalfon. Il confirme le décès de Joseph le 5 mars 1891 et nomme Nouna Courcia comme mère du marié. L’âge de 72 ans au décès diverge de l’année 1824 citée au mariage. La filiation maternelle de Joseph reste incertaine. Son mariage de 1856 nomme Simha Dahan, présente et consentante. Son décès de 1891 nomme Emma Benichou. On ignore si les deux noms désignent la même personne.',
-    ('sarfati', 'P0138'): 'Nounna et Chelomo sont frère et sœur. Leurs actes de mariage, en 1856 et 1866, nomment Jacob Courchia comme père. Leur mère est nommée Sultana bent Chouraki en 1856 et Soultana Chouraque en 1866. Le mariage de Nounna donne 1833 comme année de naissance. L’acte de décès de Joseph lui attribue 55 ans en 1891. Elle est présente au [mariage de son fils Messaoud](S0248) en décembre 1896.',
+    ('sarfati', 'P0138'): 'Nounna et Chelomo sont frère et sœur. Leurs actes de mariage, en 1856 et 1866, nomment Jacob Courchia comme père. Leur mère est nommée Sultana bent Chouraki en 1856 et Soultana Chouraque en 1866. Nounna est présente au [mariage de son fils Messaoud](S0248) en décembre 1896. Son [acte de décès n° 578](S0251) la dit veuve de Joseph Serfati et fille de Jacob et de Sultana. Son mariage donne 1833 comme année de naissance. L’âge de 66 ans indiqué à son décès en 1898 situe sa naissance vers 1831–1832.',
     ('sarfati', 'P0141'): 'Jacob Courchia et Sultana bent Chouraki sont retenus comme parents de Nounna et de Chelomo. Le mariage de 1866 cite le décès de Jacob à Oran le 15 septembre 1852, ce qui concorde avec le mariage de 1856, où il est déjà décédé. Le nom du père, les graphies proches du nom de la mère et la naissance des deux enfants à Oran rendent l’identification du couple presque certaine.',
     ('sarfati', 'P0142'): 'Sultana bent Chouraki est nommée comme mère de Nounna en 1856 et sous la graphie Soultana Chouraque comme mère de Chelomo en 1866. Elle est présente et consentante aux deux mariages. Les deux actes donnent Jacob Courchia pour époux. L’identification de la même mère pour Nounna et Chelomo est presque certaine.',
     ('sarfati', 'P0157'): 'Chelomo et Nounna sont frère et sœur. Le mariage de Chelomo en 1866 nomme ses parents Jacob Courchia et Soultana Chouraque, appelée Sultana bent Chouraki dans le mariage de Nounna en 1856.',
@@ -184,6 +186,7 @@ PROFILE_NOTES = {
     ('sarfati', 'P0180'): 'Samuel et son épouse Sultana Corchia étaient cousins germains. Nounna Courchia, la mère de Samuel, était la sœur de Chelomo Courchia, le père de Sultana.',
     ('sarfati', 'P0181'): 'Sultana et son époux Samuel Sarfati étaient cousins germains. Chelomo Courchia, le père de Sultana, était le frère de Nounna Courchia, la mère de Samuel.',
     ('sarfati', 'P0262'): 'L’[acte de naissance n° 66](S0249) nomme Joseph Servati et Nouna Courcia. Au [mariage n° 165](S0250), Jacob et quatre témoins déclarent sous serment que « Servati » a été inscrit par erreur à la place de « Serfati ». L’acte de naissance nomme aussi un témoin Courcia, dont le prénom reste à vérifier, et le dit beau-frère de la mère.',
+    ('sarfati', 'P0264'): 'L’[acte de mariage n° 255](S0248) cite sa naissance le 31 mai 1864. L’acte de naissance reste à retrouver. Il est distinct du Messaoud né en 1856. Au bas de l’[acte de décès de Nouna Courcia](S0251), le premier déclarant signe « Serfati Messaoud ». Le nom, le métier et la filiation rendent probable son identification au marié de 1896. La signature en caractères hébraïques à côté est attribuée à David Benzimra, second déclarant et ami de Nouna.',
     ('benichou', 'P0002'): 'L’acte de naissance donne le 6 avril 1882, et l’extrait cité au mariage le 5 avril. Le décès figure en marge de l’acte de naissance.',
     ('benichou', 'P0010'): 'Le mariage indique une naissance le 2 novembre 1853 et le décès le 5 novembre 1853. Le registre de naissance reste à consulter.',
     ('benichou', 'P0013'): 'L’année citée au mariage et les âges rapportés dans les actes ultérieurs divergent. La naissance reste approximative.',
