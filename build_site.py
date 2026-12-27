@@ -15,7 +15,7 @@ from unicodedata import normalize
 from urllib.parse import urlparse
 
 from pedigrees import (
-    ADDITIONAL_NAME_READINGS, ADDITIONAL_SIBLINGS, ADDITIONAL_SOURCES,
+    ADDITIONAL_NAME_READINGS, ADDITIONAL_PARENTS, ADDITIONAL_SIBLINGS, ADDITIONAL_SOURCES,
     BENICHOU_ADDRESSES, BIOGRAPHIES, CITY_ORDERS, DATE_LABELS, DISPLAY_NAMES,
     EQUIVALENTS, INDEXED_DEATHS, PEDIGREES, PROBABLE_NAME_SOURCES, PROFILE_NOTES,
     PUBLIC_SIBLINGS, RELATION_NOTES, UNCERTAIN_NAME_READINGS,
@@ -192,6 +192,12 @@ class FamilySite:
                 status = RELATION_NOTES.get(branch, {}).get(position)
                 self.parent_links[child].append((parent, status))
                 self.child_links[parent].append((child, status))
+
+        for child, parent_ids in ADDITIONAL_PARENTS.items():
+            for pid in parent_ids:
+                parent = (child[0], pid)
+                self.parent_links[child].append((parent, None))
+                self.child_links[parent].append((child, None))
 
         for positions, event_date, place, context, source in BENICHOU_ADDRESSES:
             for position in positions:

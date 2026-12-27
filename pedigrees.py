@@ -34,8 +34,13 @@ RELATION_NOTES = {
 EQUIVALENTS = {'benichou': {'P0021': ('P0005',), 'P0004': ('P0022',)}}
 
 PUBLIC_SIBLINGS = {
-    'sarfati': ('P0167', 'P0191', 'P0226', 'P0227', 'P0228', 'P0229', 'P0230', 'P0231', 'P0232', 'P0233'),
+    'sarfati': ('P0167', 'P0191', 'P0226', 'P0227', 'P0228', 'P0229', 'P0230', 'P0231', 'P0232', 'P0233', 'P0262'),
     'benichou': ('P0006', 'P0025', 'P0152', 'P0155', 'P0159'),
+}
+
+# Parents d’une personne figurant dans les fiches de fratrie.
+ADDITIONAL_PARENTS = {
+    ('sarfati', 'P0262'): ('P0137', 'P0138'),
 }
 
 # Jacob et Léonie ont les mêmes parents dans les actes de naissance 155 et 67.
@@ -161,6 +166,7 @@ BIOGRAPHIES = {
     ('benichou', 'P0001'): 'Adrienne naît rue Lafayette, à Blida, au domicile de ses parents, Salomon Benichou et Léonie Blichaâ. Son mariage avec Salomon Sarfati est mentionné en marge de l’acte de naissance de ce dernier.',
     ('sarfati', 'P0180'): 'Né à Sidi-Bel-Abbès, Samuel travaille comme cigarier à Oran. Après son premier mariage avec Sultana Sabbah, il épouse Sultana Corchia, la mère de Salomon, en 1909.',
     ('sarfati', 'P0181'): 'Sultana naît à Oran et y épouse Samuel Sarfati en 1909. Son acte de mariage nomme ses parents, Chelomo Courchia et Simha ben Kemmoun.',
+    ('sarfati', 'P0262'): 'Jacob, frère de Samuel Sarfati, naît à Sidi-Bel-Abbès. Il est cigarier lorsqu’il épouse Zohra Ben Soussan en 1888.',
     ('benichou', 'P0003'): 'Né à Blida, Salomon est employé de commerce au moment de son mariage avec Léonie Blichaâ, en 1905. Leur fille Adrienne naît la même année.',
     ('benichou', 'P0002'): 'Léonie est couturière à Blida lors de son mariage avec Salomon Benichou et de la naissance d’Adrienne, en 1905.',
 }
@@ -177,6 +183,7 @@ PROFILE_NOTES = {
     ('sarfati', 'P0160'): 'Le rapprochement entre la femme nommée au mariage de Simha et la défunte de 1867 reste probable. L’âge de 42 ans indiqué dans l’acte de décès situe sa naissance vers 1824–1825. L’acte nomme ses parents, Jacob Roubas et Messaouda Aknin.',
     ('sarfati', 'P0180'): 'Samuel et son épouse Sultana Corchia étaient cousins germains. Nounna Courchia, la mère de Samuel, était la sœur de Chelomo Courchia, le père de Sultana.',
     ('sarfati', 'P0181'): 'Sultana et son époux Samuel Sarfati étaient cousins germains. Chelomo Courchia, le père de Sultana, était le frère de Nounna Courchia, la mère de Samuel.',
+    ('sarfati', 'P0262'): 'L’[acte de naissance n° 66](S0249) nomme Joseph Servati et Nouna Courcia. Au [mariage n° 165](S0250), Jacob et quatre témoins déclarent sous serment que « Servati » a été inscrit par erreur à la place de « Serfati ». L’acte de naissance nomme aussi un témoin Courcia, dont le prénom reste à vérifier, et le dit beau-frère de la mère.',
     ('benichou', 'P0002'): 'L’acte de naissance donne le 6 avril 1882, et l’extrait cité au mariage le 5 avril. Le décès figure en marge de l’acte de naissance.',
     ('benichou', 'P0010'): 'Le mariage indique une naissance le 2 novembre 1853 et le décès le 5 novembre 1853. Le registre de naissance reste à consulter.',
     ('benichou', 'P0013'): 'L’année citée au mariage et les âges rapportés dans les actes ultérieurs divergent. La naissance reste approximative.',
